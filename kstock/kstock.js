@@ -8,11 +8,11 @@
     token: "test_b8c81aa61ae8dae65838494db30",      // client-side token: public by design, can only open checkouts
     prices: {
       monthly: "pri_01m8wxqky150axggadk9x1v1ar",
-      yearly: "pri_01m8wxqm5pxmqzk1hdmkhwpffc"
+      pass: "pri_01m8xhwfk5ryxmpmc2vvfz966q"            // one-time: 365 days of Pro, no renewal
     },
     labels: {
-      monthly: { price: "₩4,900", per: "/ 월", alt: "연간으로 결제하면 ₩39,000 (약 34% 적게)" },
-      yearly: { price: "₩39,000", per: "/ 년", alt: "월 ₩3,250꼴" }
+      monthly: { price: "₩4,900", per: "/ 월", alt: "매달 자동 결제, 언제든 해지 · 1년 이용권은 한 번 결제로 ₩39,000" },
+      pass: { price: "₩39,000", per: "/ 1년, 한 번 결제", alt: "월 ₩3,250꼴 · 12개월 구독보다 약 34% 적게 · 자동 갱신 없음" }
     }
   };
 
