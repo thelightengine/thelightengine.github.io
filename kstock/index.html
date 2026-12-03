@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>한국 주식 팩 · Free와 Pro · The Light Engine</title>
+<meta name="description" content="Claude Code용 한국 주식 데이터 도구. 공시·재무·내부자 거래를 공개 자료에서 모아 보여 드립니다. 투자 권유가 아닙니다.">
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%23070b16'/><text x='5' y='22' font-family='Arial' font-weight='700' font-size='15' fill='%23e8b866'>LE.</text></svg>">
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="brand" href="../">The Light Engine<span>.</span></a>
+  <nav aria-label="사이트"><a href="./" aria-current="page">한국 주식 팩</a><a href="../legal/terms.html">약관</a><a href="mailto:sudo@sudo-e.com">문의</a></nav>
+</div></header>
+
+<main>
+<div class="hero" style="--hero:url('../assets/lens.jpg')"><div class="wrap">
+  <p class="kicker">Claude Code 플러그인</p>
+  <h1>한국 주식 팩</h1>
+  <p class="lead">공시, 재무제표, 임원·주요주주 거래를 공개 자료에서 모아 한 장으로 보여 드립니다. 판단은 직접 하시도록, 숫자와 출처만 정리합니다.</p>
+</div></div>
+
+<section><div class="wrap">
+  <p id="test-banner" class="notice test" hidden><strong>테스트 모드</strong> · 실제 결제가 이루어지지 않습니다. 테스트 카드로만 결제할 수 있습니다.</p>
+  <div id="account-note" class="notice" hidden></div>
+
+  <div class="plans">
+    <article class="plan" aria-labelledby="free-h">
+      <h3 id="free-h">Free</h3>
+      <p class="price">₩0</p>
+      <p class="alt">GitHub 로그인만 하면 됩니다</p>
+      <ul>
+        <li><b>공시 레이더</b> 무제한 · 오늘의 DART 공시를 종류별로 (본인 OpenDART 키 사용)</li>
+        <li><b>시장 흐름</b> 무제한 · 지수, 오른 종목과 내린 종목 수, 업종별 움직임</li>
+        <li><b>기업 팩트시트</b> 매달 5개 기업</li>
+        <li><b>급등락 원인 찾기</b> 매달 5회</li>
+        <li><b>밤 사이 브리핑</b> 월요일</li>
+      </ul>
+      <a class="btn" href="https://github.com/thelightengine/kstock-radar">설치 방법 보기</a>
+    </article>
+
+    <article class="plan pro" aria-labelledby="pro-h">
+      <h3 id="pro-h">Pro</h3>
+      <div class="toggle" role="group" aria-label="결제 주기">
+        <button type="button" data-cycle="monthly" aria-pressed="true">월간</button>
+        <button type="button" data-cycle="yearly" aria-pressed="false">연간</button>
+      </div>
+      <p class="price"><span id="price">₩4,900</span> <small id="per">/ 월</small></p>
+      <p class="alt" id="alt">연간으로 결제하면 ₩39,000 (약 34% 적게)</p>
+      <ul>
+        <li><b>기업 팩트시트</b> 무제한 · 5년 재무, 업종 내 위치, 지분 희석, 내부자 거래</li>
+        <li><b>급등락 원인 찾기</b> 무제한 · 그날의 공시와 업종·해외 움직임을 시간순으로</li>
+        <li><b>밤 사이 브리핑</b> 매일 아침 + 카카오톡으로 받기</li>
+        <li>Free의 모든 기능</li>
+        <li>매일 밤 갱신되는 전 종목 자료, 별도 키 없이</li>
+      </ul>
+      <button class="btn primary" id="buy" type="button" disabled>로그인 후 결제할 수 있습니다</button>
+      <p class="fine">결제와 세금 처리는 판매 대행사 Paddle이 맡습니다. 언제든 해지할 수 있고, 결제일로부터 14일 안에는 전액 환불됩니다. <a href="../legal/refund.html">환불 정책</a></p>
+    </article>
+  </div>
+</div></section>
+
+<section style="padding-top:0"><div class="wrap">
+  <h2>Pro로 바꾸는 방법</h2>
+  <p class="sub">결제는 로그인한 계정에 연결됩니다. 이 페이지에는 로그인 기능이 없으니 플러그인에서 시작해 주세요.</p>
+  <ol class="steps">
+    <li><b>플러그인 설치</b>Claude Code에서 <code>/plugin marketplace add thelightengine/kstock-radar</code></li>
+    <li><b>GitHub로 로그인</b>Claude에게 "로그인해 줘"라고 하면 코드가 나옵니다. github.com/login/device 에 입력하세요.</li>
+    <li><b>업그레이드 링크 열기</b>Claude가 보여 주는 링크로 이 페이지에 오면 결제 버튼이 켜집니다.</li>
+  </ol>
+</div></section>
+
+<section style="padding-top:0"><div class="wrap narrow">
+  <h2>자주 묻는 질문</h2>
+  <details><summary>종목을 추천해 주나요?</summary>
+    <p>아니요. 공시, 재무, 거래 내역 같은 공개 자료를 모아 정리해 보여 드릴 뿐, 사라·팔라는 의견이나 목표가, 전망을 내지 않습니다. 모든 화면에 출처가 붙고, 판단과 책임은 이용자에게 있습니다.</p></details>
+  <details><summary>자료는 어디서 오나요?</summary>
+    <p>금융감독원 OpenDART(공시, 재무, 임원·주요주주 보고서)와 공공데이터포털의 금융위원회 주식시세정보(KRX 종가)입니다. 종가는 다음 영업일 오후에 공개되므로 팩트시트는 전 영업일 기준입니다.</p></details>
+  <details><summary>"매달 5개 기업"은 어떻게 세나요?</summary>
+    <p>한국 시간 기준 한 달 동안 처음 연 기업 수입니다. 이미 연 기업은 그달 안에 몇 번이든 다시 볼 수 있고, 매달 1일에 다시 열립니다.</p></details>
+  <details><summary>해지는 어떻게 하나요?</summary>
+    <p>결제 영수증 메일의 링크나 Paddle 고객 페이지에서 언제든 해지할 수 있습니다. 이미 결제한 기간이 끝날 때까지 Pro가 유지됩니다.</p></details>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+  <span>© The Light Engine · 투자 권유가 아닙니다. 공개 자료를 모아 보여 드립니다.</span>
+  <span><a href="../legal/terms.html">이용약관</a> · <a href="../legal/privacy.html">개인정보처리방침</a> · <a href="../legal/refund.html">환불 정책</a> · <a href="mailto:sudo@sudo-e.com">sudo@sudo-e.com</a></span>
+</div></footer>
+
+<script src="https://cdn.paddle.com/paddle/v2/paddle.js"></script>
+<script src="kstock.js"></script>
+</body>
+</html>
